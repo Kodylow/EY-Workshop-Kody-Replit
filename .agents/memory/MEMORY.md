@@ -1,0 +1,1 @@
+- [Headless screenshots](headless-screenshots.md) — use Nix chromium via Playwright executable_path; lazy images render blank in full-page captures.

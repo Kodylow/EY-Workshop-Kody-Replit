@@ -1,0 +1,47 @@
+[
+  {
+    "index": 0,
+    "selector": "header",
+    "type": "header",
+    "classes": "CDNoF4 SITE_HEADER wixui-header",
+    "buttons": [],
+    "imageCount": 3,
+    "textPreview": "Santa Cruz Martial Arts Academy\u00a0\n\nTrain Like a Warrior\n\nHome\n\nShop\n\nBook Online\n\n0",
+    "height": 155
+  },
+  {
+    "index": 1,
+    "selector": "#SITE_PAGES",
+    "classes": "Y3K28_ SITE_PAGES",
+    "headings": [
+      "Discover a New, Stronger You",
+      "About Us",
+      "Little dragons \ud83d\udc09",
+      "Kid tigers \ud83d\udc2f",
+      "Olympic/ traditional Taekwondo, hapkido and judo",
+      "Adults/teens Olympic/traditional Taekwondo, hapkido and Judo",
+      "Brazilian Jiu-jitsu (adults/teens)",
+      "Brazilian jiu-jitsu (mini rollers)",
+      "Brazilian Jiu-jitsu kids (8-10)",
+      "Striking (kickboxing,boxing, judo)"
+    ],
+    "buttons": [
+      "Quick View"
+    ],
+    "imageCount": 37,
+    "textPreview": "Discover a New, Stronger You\n\nBe Your Best Self\n\nQuick View\n\n2025 SCMA SCHEDULE\n\nPrice\n$0.00\nAbout Us\n\nMental and Physical Strength\n\nAt Santa Cruz martial arts academy we believe that in order to excel at anything in life, you should possess solid values and a strong character that develop the dedication needed to achieve your goals. Our exceptional team of instructors are here to inspire you to b",
+    "bgColor": "rgba(0, 0, 0, 0)",
+    "layout": "block ",
+    "height": 6000
+  },
+  {
+    "index": 999,
+    "selector": "footer",
+    "type": "footer",
+    "classes": "CDNoF4 SITE_FOOTER wixui-footer",
+    "imageCount": 3,
+    "textPreview": "Follow\n\n\u00a92021 by Santa Cruz martial arts academy. Proudly created with Wix.com",
+    "bgColor": "rgba(0, 0, 0, 0)",
+    "height": 180
+  }
+]

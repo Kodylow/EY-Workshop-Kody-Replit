@@ -1,44 +1,44 @@
-# [Project name]
+# Santa Cruz Martial Arts Academy — site clone
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+Pixel-accurate React + Vite clone of the client's Wix site (santacruzmartialartsacademy.com), used as the starting point for a redesign.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- Workflow `artifacts/scma-clone: web` serves the site at previewPath `/`
+- `pnpm --filter @workspace/scma-clone run typecheck` — verify the clone app
 - `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Clone app: React 19 + Vite, plain CSS (no Tailwind usage in the clone), no router, no backend
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/scma-clone/src/index.css` — all styles (single stylesheet, section-by-section)
+- `artifacts/scma-clone/src/components/` — Header, Hero, Shop, About, Programs, Gallery, Contact, MapSection, Footer, ChatWidget
+- `artifacts/scma-clone/public/images/` — downloaded original site images (gallery images downscaled to 1200px tall)
+- `clone-data/` — extraction artifacts from the original site: `detail.json` (exact text/styles), `image-map.json`, screenshots of original + clone for comparison
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- Static clone: contact form is client-side only (shows "Thanks for submitting!", no data sent anywhere)
+- Gallery is a translateX slider with fixed per-slide widths (from the original), state-driven index, recomputed on resize
+- Map is a Google Maps embed iframe with grayscale filter, matching the original
+- Desktop-fixed layout matching the original Wix site (the original is not responsive either)
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+Single-page marketing site: hero, schedule product card, about, 8 program cards, photo gallery slider, contact form, map, footer.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- This is the client's own site; clone is a redesign starting point.
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Image srcs must use `${import.meta.env.BASE_URL}images/<file>`
+- Original reference screenshots for comparison live in `clone-data/screenshots/`
 
 ## Pointers
 

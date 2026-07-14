@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Santa Cruz Martial Arts Academy"
+version = "1.0.0"
+id = "artifacts/scma-clone"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24872
+
+[services.development]
+run = "pnpm --filter @workspace/scma-clone run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/scma-clone", "run", "build" ]
+publicDir = "artifacts/scma-clone/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24872"
+BASE_PATH = "/"
