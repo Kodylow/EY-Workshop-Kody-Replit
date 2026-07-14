@@ -1,0 +1,74 @@
+[
+  {
+    "id": "0a2f1f2e-6d3a-4e6b-9c1e-1a1111111111",
+    "position": 1,
+    "filepath": "src/pages/slides/TitleSlide.tsx",
+    "title": "Client Brief",
+    "description": "Title slide with Replit and EY lockup framing the workshop brief.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "1b3e2a3f-7e4b-4f7c-8d2f-2b2222222222",
+    "position": 2,
+    "filepath": "src/pages/slides/TodayFormat.tsx",
+    "title": "How Today Works",
+    "description": "Workshop format: self-guided building with pause points for Replit feature spiels.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "2c4f3b4a-8f5c-4a8d-9e3a-3c3333333333",
+    "position": 3,
+    "filepath": "src/pages/slides/KickTheTires.tsx",
+    "title": "The One Rule",
+    "description": "Full-orange statement slide: the best way to learn is to kick the tires and build.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "3d5a4c5b-9a6d-4b9e-8f4b-4d4444444444",
+    "position": 4,
+    "filepath": "src/pages/slides/TheClient.tsx",
+    "title": "The Client",
+    "description": "Scenario: PE firm acquired a chain of California martial arts studios; current state is a dated Wix site.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "4e6b5d6c-0b7e-4c0f-9a5c-5e5555555555",
+    "position": 5,
+    "filepath": "src/pages/slides/PainPoints.tsx",
+    "title": "Pain Points",
+    "description": "Two client problems: massive bounce rates and a rented Fit by Wix mobile app.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "5f7c6e7d-1c8f-4d1a-8b6d-6f6666666666",
+    "position": 6,
+    "filepath": "src/pages/slides/Deliverables.tsx",
+    "title": "Deliverables",
+    "description": "Three team deliverables: EY-format deck, rebuilt website, mobile companion app.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "6a8d7f8e-2d9a-4e2b-9c7e-7a7777777777",
+    "position": 7,
+    "filepath": "src/pages/slides/DeckFormat.tsx",
+    "title": "Deck Format",
+    "description": "The 4-slide EY deck format: Problem, Solution, Demo, What I learned.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "7b9e8a9f-3e0b-4f3c-8d8f-8b8888888888",
+    "position": 8,
+    "filepath": "src/pages/slides/WhatYouTouch.tsx",
+    "title": "Replit Capabilities",
+    "description": "The Replit capabilities this exercise touches: web, mobile, design, databases, deployment.",
+    "speakerNotes": ""
+  },
+  {
+    "id": "8c0f9b0a-4f1c-4a4d-9e9a-9c9999999999",
+    "position": 9,
+    "filepath": "src/pages/slides/Closing.tsx",
+    "title": "Wrap-Up",
+    "description": "Closing slide: start building, ask questions, demos at the end.",
+    "speakerNotes": ""
+  }
+]

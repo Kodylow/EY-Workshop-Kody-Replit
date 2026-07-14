@@ -1,0 +1,31 @@
+kind = "slides"
+previewPath = "/ey-workshop-brief/"
+title = "EY Workshop Client Brief"
+version = "1.0.0"
+id = "artifacts/ey-workshop-brief"
+router = "path"
+
+[[integratedSkills]]
+name = "slides"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/ey-workshop-brief/" ]
+localPort = 21092
+
+[services.development]
+run = "pnpm --filter @workspace/ey-workshop-brief run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ey-workshop-brief", "run", "build" ]
+publicDir = "artifacts/ey-workshop-brief/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21092"
+BASE_PATH = "/ey-workshop-brief/"
