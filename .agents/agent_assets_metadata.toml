@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "7XjKaMrFkwt58K_oMYaLm"
+uri = "file://artifacts/scma-mobile/assets/images/icon.png"
+type = "image"
+title = "SCMA app icon"

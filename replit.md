@@ -1,10 +1,11 @@
-# Santa Cruz Martial Arts Academy — site clone
+# Santa Cruz Martial Arts Academy — site clone + mobile app
 
-Pixel-accurate React + Vite clone of the client's Wix site (santacruzmartialartsacademy.com), used as the starting point for a redesign.
+Pixel-accurate React + Vite clone of the client's Wix site (santacruzmartialartsacademy.com), used as the starting point for a redesign, plus an Expo mobile companion app (`artifacts/scma-mobile`, previewPath `/scma-mobile/`) with Home / Programs / Gallery / Contact tabs sharing the same content and navy branding (#162b6f, Oswald headings).
 
 ## Run & Operate
 
 - Workflow `artifacts/scma-clone: web` serves the site at previewPath `/`
+- Workflow `artifacts/scma-mobile: expo` serves the mobile app (access via `$REPLIT_EXPO_DEV_DOMAIN`); verify with `pnpm --filter @workspace/scma-mobile run typecheck`
 - `pnpm --filter @workspace/scma-clone run typecheck` — verify the clone app
 - `pnpm run typecheck` — full typecheck across all packages
 
