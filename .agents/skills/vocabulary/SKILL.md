@@ -1,6 +1,6 @@
 ---
 name: vocabulary
-description: A reverse dictionary for design and UI work that turns loose phrasing into the precise term. Use when the user gives a design or UI instruction in everyday words ("make the text less cramped", "make the cards swipeable", "let me spin the 3D model"), asks what a term means or what the word for a concept is, or mixes up near-synonyms (kerning vs tracking, badge vs tag, drag vs swipe). Also use when writing or reviewing copy, specs, or commit messages to replace vague phrasing with exact terms.
+description: A reverse dictionary for design and UI work that turns loose phrasing into the precise term. Use when the user gives a design or UI instruction in everyday words ("make the text less cramped", "make the cards swipeable"), asks what a term means or what the word for a concept is, mixes up near-synonyms (kerning vs tracking, badge vs chip, popover vs dropdown), or describes a visual style by vibe ("frosted cards", "soft buttons pushed out of the background"). Also use when writing or reviewing copy, specs, or commit messages to replace vague phrasing with exact terms.
 ---
 
 # Design Vocabulary
@@ -9,9 +9,13 @@ Go from a fuzzy description of a concept to the precise, agreed-upon word — an
 know the difference between words that look interchangeable but aren't.
 
 `vocabulary.md` is the single source of terms and definitions, grouped by
-category (Typography, Color, Layout, Motion, and so on). Scan its category
-headers to find a candidate, then quote the definition rather than paraphrasing;
-the wording is deliberate.
+category (Typography, Color, Layout, Motion, Components, Visual styles, and so
+on). Scan its category headers to find a candidate, then quote the definition
+rather than paraphrasing; the wording is deliberate.
+
+The ruling instinct throughout: **name the job, not the shape.** Four rounded
+labels can be a badge, chip, pill, or tag — what it *does* picks the word, not
+what it looks like. When two terms compete, ask which job the element is doing.
 
 ## Modes
 
@@ -42,6 +46,14 @@ names — the user should learn the boundary, not just the word.
 
 Pull both definitions and state the distinguishing rule plainly. Many
 definitions are written specifically to draw these lines — quote that line.
+
+### Name the style — "make it look frosted / soft / raw"
+
+When the user describes a look rather than a component, match it against the
+Visual styles category. Answer with the style name, its defining signals (the
+3–5 things that make the look), and the nearest look-alike to rule out
+(neobrutalism is styled; web brutalism is the absence of styling). Implement
+against the signals, not the vibe words.
 
 ### Review pass — copy, specs, commit messages
 

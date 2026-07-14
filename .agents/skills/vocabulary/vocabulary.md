@@ -26,6 +26,8 @@
 
 **Text overflow** — What happens when text is longer than its container. Truncation with an ellipsis is the most common solution. Use the single unicode character, not three periods, and never cut mid-word.
 
+**Line clamp** — Truncating text after a set number of lines rather than one. The multi-line sibling of text-overflow ellipsis. Mid-truncation (keeping start and end, cutting the middle) is for filenames and IDs where the ending matters.
+
 **Hyphenation** — Breaking a word across lines with a hyphen. Helps with narrow columns and justified text. Best left to the browser automatically to avoid breaking at unexpected moments.
 
 **Clamp** — A technique for fluid type sizing that sets a minimum, preferred, and maximum value. The size scales smoothly between breakpoints without needing separate declarations at each one.
@@ -105,7 +107,13 @@
 
 **Overflow** — What happens when content is larger than its container. Hidden clips silently. Scroll adds a scrollbar. Auto only shows one when needed. Hidden also silently breaks sticky positioning on child elements.
 
-**Sticky positioning** — An element that scrolls normally until it hits a threshold, then fixes in place. Requires a parent that is not set to overflow hidden, which silently breaks it.
+**Sticky positioning** — An element that scrolls normally until it hits a threshold (the sticky threshold), then pins within its scroll container. Different from fixed positioning, which is anchored to the viewport from the start. Requires a parent that is not set to overflow hidden, which silently breaks it.
+
+**Fixed positioning** — An element removed from normal flow and anchored to the viewport regardless of scrolling. Sticky is for section and table headers; fixed is for persistent viewport controls. A transformed ancestor silently turns fixed into absolute.
+
+**Masonry layout** — Cards of different heights packed into columns with no row gaps, Pinterest-style. Different from a grid, where rows align.
+
+**Bento grid** — One grid with mixed tile sizes, packed like a bento box. The dashboard-hero layout of the moment. Achieved with grid spans, not nested grids.
 
 **Aspect ratio** — The proportional relationship between width and height. Setting it on images and embeds lets the browser reserve the right space before the content loads, preventing layout shift.
 
@@ -135,6 +143,8 @@
 **Hover state** — The visual change when a cursor moves over an interactive element. Should confirm interactivity through cursor change, color shift, or both. Color alone is not enough.
 
 **Focus state** — The visible indicator that an element is keyboard-focused. Removing it is an accessibility failure. Replace it with a custom style, never just delete it.
+
+**Focus ring** — The outline that draws the focus state, shown for keyboard users via :focus-visible so mouse clicks don't trigger it. macOS calls it the same thing: the accent-coloured glow on the active control.
 
 **Active state** — The visual change when an element is pressed. Without it, buttons feel unresponsive. A small scale or color shift is enough.
 
@@ -172,6 +182,10 @@
 **Reduced motion** — A user preference for less animation. Ignoring it can trigger vestibular symptoms. Any significant movement should check for it.
 
 **Skeleton shimmer** — A moving gradient that sweeps across a skeleton loader to suggest activity. Should respect reduced motion preferences.
+
+**Marquee** — Content that auto-scrolls sideways in an endless loop, usually a logo strip or ticker. Built with a keyframe translate and a duplicated track. Should pause on hover and respect reduced motion.
+
+**Text scramble** — Random characters that churn and settle into the real text. A decode effect for headings and reveals. Decorative; keep it off body copy.
 
 
 ## Gesture & Touch
@@ -341,7 +355,25 @@
 
 **Open Graph** — The metadata controlling how a link previews when shared: the image, title, and description. Often an afterthought, but the first impression of a page for most people who don't visit it directly.
 
-**Skeuomorphism** — A design approach that models interfaces on real-world objects: a notes app that looks like a legal pad, a calendar with stitched leather, a trash can that looks like an actual bin. The idea was to make unfamiliar software feel approachable by referencing the physical world. Not to be confused with using shadows or gradients, which are just visual depth tools.
+## Visual styles
+
+Named looks, not components. When the user describes a vibe — "frosted cards", "soft buttons pushed out of the background" — the style name and its defining signals are the precise translation.
+
+**Skeuomorphism** — A design approach that models interfaces on real-world objects: a notes app that looks like a legal pad, a calendar with stitched leather. Signals: simulated real materials, a physical lighting model, real-object metaphors. Not to be confused with using shadows or gradients, which are just visual depth tools.
+
+**Neumorphism** — "Soft buttons pushed out of the background." Signals: one continuous surface, dual soft shadows (light above, dark below), pressed states rendered as inset. Notoriously poor contrast; treat as a stylistic accent, not a system.
+
+**Glassmorphism** — "Frosted cards over colourful wallpaper." Signals: translucent blurred panels, a vivid backdrop showing through, a thin light edge. Needs a colourful background to read at all.
+
+**Neobrutalism** — "Bright blocks with black outlines and hard shadows." Signals: thick black outlines, hard offset shadows with zero blur, saturated flat colour blocks. A deliberate, styled look — different from web brutalism.
+
+**Web brutalism** — The raw-HTML aesthetic: browser-default materials, exposed document structure, zero decorative rendering. Different from neobrutalism, which is highly styled; brutalism is the absence of styling as a statement.
+
+**Y2K aesthetic** — The millennium look: liquid chrome and metal, gel and glossy plastic, iridescent blue-silver palettes. A retrospective label — nobody called it that at the time.
+
+**Frutiger Aero** — The mid-2000s "glossy nature-tech" look: nature fused with technology, glossy glass and aqua surfaces, sky-blue and grass-green palettes. Think early Vista wallpapers and aquarium-clean UI.
+
+**Liquid Glass** — Apple's current design language where controls render as a lensing glass layer: real refraction rather than simple blur, adaptive self-tinting against content. A vendor-owned name, unlike the community-coined -morphisms.
 
 
 ## Analysis
@@ -385,21 +417,33 @@
 
 **Slider** — A control for selecting a value within a range. Should update the value live on drag, not only on release.
 
-**Modal / Dialog** — An overlay that interrupts the current flow to require attention. Focus must be trapped inside it and the background should be inert to screen readers.
+**Modal / Dialog** — A centred overlay that blocks the interface behind it for a short decision or focused task. Focus must be trapped inside it and the background should be inert to screen readers. Drawers and sheets are the edge-attached alternatives when context should stay visible.
 
-**Sheet** — A panel that slides in from the screen edge. Common on mobile for secondary navigation or contextual actions. Same focus and dismissal rules as a modal.
+**Drawer** — A panel that slides in from a side edge, preserving visual context for browsing or editing. A dialog is centred and blocking; a drawer keeps the page in view.
 
-**Drawer** — A bottom sheet that pulls up from the base of the screen. A common mobile replacement for a dialog.
+**Sheet** — An edge-attached panel, most often rising from the bottom, for compact actions and mobile layouts. On macOS, a sheet is specifically a modal panel attached to one window rather than the whole app.
 
-**Popover** — A small overlay anchored to an element, triggered by click. Can contain interactive content like links or buttons. Different from a tooltip, which cannot.
+**Scrim** — The translucent full-area layer between an open modal surface and the page behind it. Also called the backdrop or overlay. It lowers background contrast, blocks accidental interaction, and makes the active layer obvious.
 
-**Tooltip** — A small label on hover that explains an element. Cannot contain interactive content. If you need a link inside it, use a popover.
+**Lightbox** — The click-to-enlarge image overlay that dims the page behind it. A modal specialised for media viewing.
+
+**Popover** — A small overlay anchored to an element, opened by click, that stays until explicitly dismissed. Can contain rich content and controls. A dropdown menu also opens on click but is a list of actions that closes after selection; a tooltip is hover-only and never interactive.
+
+**Dropdown menu** — A click-opened, keyboard-navigable list of actions anchored to its trigger, closing after a selection. Different from a popover, which holds rich content and stays open, and from a select, which picks a form value.
+
+**Tooltip** — A brief label on hover or keyboard focus that explains an element. Cannot contain interactive content. If you need a link inside it, use a popover.
+
+**Hover card** — A rich, non-modal preview revealed from a hovered or focused reference, like a profile card on a username. More than a tooltip, less than a popover: passive metadata, maybe one or two actions, page stays usable.
 
 **Toast** — A temporary notification that auto-dismisses. Duration should reflect reading time, not a flat 2 seconds regardless of length.
 
-**Badge** — A small label attached to another element. Implies a count when numeric. When it carries a word like New or a status label, it behaves more like a tag and needs different treatment.
+**Badge** — A tiny count or status marker attached to another element. Implies a count when numeric. When it carries a word like New or a status label, it behaves more like a tag and needs different treatment.
 
 **Tag** — A label that categorises content. Tags are standalone, selectable, or removable. Badges are attached and informational. They are not the same thing.
+
+**Chip** — A compact interactive token that can be selected, edited, or removed — an active filter with its little x, a recipient in a mail field. The interactive sibling of the tag: pick the name from the job, not the shape.
+
+**Pill** — The fully-rounded capsule shape, not a behaviour. A pill can be a badge, chip, tag, or button underneath. Naming something a pill only says what it looks like.
 
 **Accordion** — Stacked sections that expand and collapse. Good for FAQs and secondary content. Not a substitute for tabs when users need to compare across sections.
 
@@ -410,6 +454,12 @@
 **Carousel** — A horizontally scrollable row of items. On desktop, often a sign the layout hasn't been solved. On mobile, a natural pattern. Either way, the first item gets most of the attention.
 
 **Navigation menu** — A top-level or flyout structure for moving between major sections. Labels should reflect how users think about the product, not how it was built.
+
+**Overflow menu** — The "three dots" button opening a menu of secondary actions. Horizontal dots are nicknamed meatballs, vertical dots a kebab; both do the same job. Three horizontal lines are a hamburger, which opens navigation instead — a different thing. An ellipsis inside a label like "Open…" is punctuation meaning the command asks for more input, not an overflow icon.
+
+**Hamburger menu** — The three-line button and the navigation panel it slides open, usually a drawer. Opens navigation, not actions — the boundary with the kebab and meatball dots.
+
+**Segmented control / Toggle group** — A connected row of compact options with a persistent selection, like Day/Week/Month. Usually single-select, behaving like radio buttons drawn as buttons; toggle groups can allow multi-select. Different from tabs, which switch views rather than pick a value.
 
 **Sidebar** — Persistent navigation anchored to an edge. Common in dashboards. Works well when users move between sections frequently.
 
@@ -431,8 +481,8 @@
 
 **Command menu** — A keyboard-triggered search interface for navigating or executing actions. Common in tools where power users want to avoid the mouse.
 
-**Progress** — A bar showing completion through a determinate process. For unknown durations, use a spinner instead.
+**Progress** — A bar or ring showing completion through a determinate process: a linear progress bar fills across a track, a progress ring fills an arc. For unknown durations, use a spinner instead. Any visible percentage must agree with the accessible value.
 
-**Separator** — A visual divider between items or sections. Often overused when better spacing would do the same job.
+**Separator** — A visual divider between items or sections. Three different things share the line: a horizontal rule (hr) marks a change of topic in content, a semantic separator divides groups of controls, and a purely decorative line is just a CSS border and should not be announced at all. Often overused when better spacing would do the same job.
 
-**Empty state** — What a view shows when there is no content yet. Should explain why and offer a first action. No items found tells the user nothing.
+**Helper text** — The small line under a form field explaining format or purpose. Persistent, unlike a placeholder, and linked to the input for screen readers. When validation fails, the error message takes its place.
